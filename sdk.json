@@ -7042,6 +7042,46 @@
           }
         }
       }
+    },
+    "/v1/exchange/cps/trades": {
+      "post": {
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Create CPS Trade",
+        "description": "Create a trade based on an existing CPS quote.",
+        "operationId": "createCpsTrade",
+        "tags": ["Exchange"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCpsTradeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully created CPS trade.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateCpsTradeResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/NotAuthorized"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -7103,6 +7143,113 @@
           }
         }
       },
+      "CreateCpsTradeRequest": {
+        "type": "object",
+        "required": ["idempotencyKey", "quoteId"],
+        "properties": {
+          "idempotencyKey": {
+            "type": "string",
+            "description": "Universally unique identifier (UUID v4) idempotency key. This key is utilized to ensure exactly-once execution of mutating requests.",
+            "example": "19959e40-94bd-4518-9834-abf9b287eb38"
+          },
+          "quoteId": {
+            "type": "string",
+            "description": "Unique identifier for the CPS quote to execute",
+            "example": "871fb76c-23a2-4f49-a836-eaf3548e4240"
+          }
+        }
+      },
+      "CreateCpsTradeResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/CpsTrade"
+          }
+        }
+      },
+      "CpsTrade": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the CPS trade",
+            "example": "48d4109e-687f-45e1-8eb3-4aff5f83ebce"
+          },
+          "from": {
+            "$ref": "#/components/schemas/CpsMoney"
+          },
+          "to": {
+            "$ref": "#/components/schemas/CpsMoney"
+          },
+          "status": {
+            "$ref": "#/components/schemas/CpsTradeStatus"
+          },
+          "createDate": {
+            "$ref": "#/components/schemas/CpsDateTime"
+          },
+          "updateDate": {
+            "$ref": "#/components/schemas/CpsDateTime"
+          },
+          "quoteId": {
+            "type": "string",
+            "description": "Unique identifier for the CPS quote used to create this trade",
+            "example": "0080468e-b675-43d1-a789-029dcf659818"
+          },
+          "rate": {
+            "$ref": "#/components/schemas/CpsRate"
+          },
+          "contractTradeId": {
+            "type": "string",
+            "description": "Contract trade identifier",
+            "example": "26"
+          }
+        }
+      },
+      "CpsMoney": {
+        "type": "object",
+        "required": ["amount", "currency"],
+        "properties": {
+          "amount": {
+            "type": "string",
+            "description": "Magnitude of the amount with high precision",
+            "example": "913.390000000000000000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "currency": {
+            "type": "string",
+            "description": "Currency code",
+            "enum": ["USDC", "EURC"],
+            "example": "USDC"
+          }
+        }
+      },
+      "CpsDateTime": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO-8601 UTC date/time format",
+        "example": "2025-09-10T18:41:13.299714Z"
+      },
+      "CpsRate": {
+        "type": "string",
+        "description": "Exchange rate between two currencies",
+        "example": "0.9132"
+      },
+      "CpsTradeStatus": {
+        "type": "string",
+        "description": "Status of the CPS trade",
+        "enum": [
+          "pending",
+          "confirmed",
+          "pending_settlement",
+          "complete",
+          "failed",
+          "terminated",
+          "breaching",
+          "breached",
+          "taker_funded",
+          "maker_funded"
+        ],
+        "example": "pending"
+      },
       "CpsQuote": {
         "type": "object",
         "properties": {
@@ -7112,9 +7259,7 @@
             "example": "825a494f-83a7-4e1f-bb6c-e01f0766f420"
           },
           "rate": {
-            "type": "string",
-            "description": "Exchange rate",
-            "example": "0.9132"
+            "$ref": "#/components/schemas/CpsRate"
           },
           "from": {
             "$ref": "#/components/schemas/CpsOptionalAmountMoney"
@@ -7126,10 +7271,7 @@
             "$ref": "#/components/schemas/CpsOptionalAmountMoney"
           },
           "expiry": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Quote expiration time in ISO-8601 format",
-            "example": "2025-09-10T17:48:12.237Z"
+            "$ref": "#/components/schemas/CpsDateTime"
           }
         }
       },

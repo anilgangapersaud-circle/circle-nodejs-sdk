@@ -83,9 +83,12 @@ models/checkout-session.ts
 models/conflict.ts
 models/continuous-payment-intent-creation-request.ts
 models/continuous-payment-intent.ts
+models/cps-money.ts
 models/cps-optional-amount-money.ts
 models/cps-quote.ts
 models/cps-token.ts
+models/cps-trade-status.ts
+models/cps-trade.ts
 models/create-address-book-recipient-response.ts
 models/create-business-cbit-account-response.ts
 models/create-business-cubix-account-response.ts
@@ -99,6 +102,8 @@ models/create-card-response.ts
 models/create-checkout-session-response.ts
 models/create-cps-quote-request.ts
 models/create-cps-quote-response.ts
+models/create-cps-trade-request.ts
+models/create-cps-trade-response.ts
 models/create-crypto-payment-response.ts
 models/create-crypto-payment-response1.ts
 models/create-crypto-refund-response.ts

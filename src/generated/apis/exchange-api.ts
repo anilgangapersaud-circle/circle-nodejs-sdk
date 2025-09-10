@@ -38,6 +38,10 @@ import { CreateCpsQuoteRequest } from "../models";
 // @ts-ignore
 import { CreateCpsQuoteResponse } from "../models";
 // @ts-ignore
+import { CreateCpsTradeRequest } from "../models";
+// @ts-ignore
+import { CreateCpsTradeResponse } from "../models";
+// @ts-ignore
 import { NotAuthorized } from "../models";
 /**
  * ExchangeApi - axios parameter creator
@@ -98,6 +102,58 @@ export const ExchangeApiAxiosParamCreator = function (
         url: toPathString(localVarUrlObj),
         options: localVarRequestOptions
       };
+    },
+    /**
+     * Create a trade based on an existing CPS quote.
+     * @summary Create CPS Trade
+     * @param {CreateCpsTradeRequest} [createCpsTradeRequest]
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    createCpsTrade: async (
+      createCpsTradeRequest?: CreateCpsTradeRequest,
+      options: AxiosRequestConfig = {}
+    ): Promise<RequestArgs> => {
+      const localVarPath = `/v1/exchange/cps/trades`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = {
+        method: "POST",
+        ...baseOptions,
+        ...options
+      };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      // authentication bearerAuth required
+      // http bearer authentication required
+      await setBearerAuthToObject(localVarHeaderParameter, configuration);
+
+      localVarHeaderParameter["Content-Type"] = "application/json";
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions =
+        baseOptions && baseOptions.headers ? baseOptions.headers : {};
+      localVarRequestOptions.headers = {
+        ...localVarHeaderParameter,
+        ...headersFromBaseOptions,
+        ...options.headers
+      };
+      localVarRequestOptions.data = serializeDataIfNeeded(
+        createCpsTradeRequest,
+        localVarRequestOptions,
+        configuration
+      );
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions
+      };
     }
   };
 };
@@ -135,6 +191,33 @@ export const ExchangeApiFp = function (configuration?: Configuration) {
         BASE_PATH,
         configuration
       );
+    },
+    /**
+     * Create a trade based on an existing CPS quote.
+     * @summary Create CPS Trade
+     * @param {CreateCpsTradeRequest} [createCpsTradeRequest]
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async createCpsTrade(
+      createCpsTradeRequest?: CreateCpsTradeRequest,
+      options?: AxiosRequestConfig
+    ): Promise<
+      (
+        axios?: AxiosInstance,
+        basePath?: string
+      ) => AxiosPromise<CreateCpsTradeResponse>
+    > {
+      const localVarAxiosArgs = await localVarAxiosParamCreator.createCpsTrade(
+        createCpsTradeRequest,
+        options
+      );
+      return createRequestFunction(
+        localVarAxiosArgs,
+        globalAxios,
+        BASE_PATH,
+        configuration
+      );
     }
   };
 };
@@ -164,6 +247,21 @@ export const ExchangeApiFactory = function (
       return localVarFp
         .createCpsQuote(createCpsQuoteRequest, options)
         .then((request) => request(axios, basePath));
+    },
+    /**
+     * Create a trade based on an existing CPS quote.
+     * @summary Create CPS Trade
+     * @param {CreateCpsTradeRequest} [createCpsTradeRequest]
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    createCpsTrade(
+      createCpsTradeRequest?: CreateCpsTradeRequest,
+      options?: any
+    ): AxiosPromise<CreateCpsTradeResponse> {
+      return localVarFp
+        .createCpsTrade(createCpsTradeRequest, options)
+        .then((request) => request(axios, basePath));
     }
   };
 };
@@ -189,6 +287,23 @@ export class ExchangeApi extends BaseAPI {
   ) {
     return ExchangeApiFp(this.configuration)
       .createCpsQuote(createCpsQuoteRequest, options)
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   * Create a trade based on an existing CPS quote.
+   * @summary Create CPS Trade
+   * @param {CreateCpsTradeRequest} [createCpsTradeRequest]
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof ExchangeApi
+   */
+  public createCpsTrade(
+    createCpsTradeRequest?: CreateCpsTradeRequest,
+    options?: AxiosRequestConfig
+  ) {
+    return ExchangeApiFp(this.configuration)
+      .createCpsTrade(createCpsTradeRequest, options)
       .then((request) => request(this.axios, this.basePath));
   }
 }

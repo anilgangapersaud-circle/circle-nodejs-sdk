@@ -23,7 +23,7 @@ export interface CpsQuote {
    */
   id?: string;
   /**
-   * Exchange rate
+   * Exchange rate between two currencies
    * @type {string}
    * @memberof CpsQuote
    */
@@ -47,7 +47,7 @@ export interface CpsQuote {
    */
   fee?: CpsOptionalAmountMoney;
   /**
-   * Quote expiration time in ISO-8601 format
+   * ISO-8601 UTC date/time format
    * @type {string}
    * @memberof CpsQuote
    */

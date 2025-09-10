@@ -7,7 +7,7 @@
  */
 
 /**
- * Supported stablecoin tokens
+ * Supported stablecoin tokens for CPS
  * @export
  * @enum {string}
  */
